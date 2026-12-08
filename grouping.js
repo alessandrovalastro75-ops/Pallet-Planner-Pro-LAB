@@ -1,0 +1,2 @@
+export function groups(q,max){if(!Number.isSafeInteger(q)||q<1||!Number.isSafeInteger(max)||max<1)throw Error('Quantità non valida');return Array.from({length:Math.ceil(q/max)},(_,i)=>Math.min(max,q-i*max))}
+export function estimate(points,q){const p=[...points].sort((a,b)=>a.q-b.q);const exact=p.find(x=>x.q===q);if(exact)return {dims:exact.dims,estimated:false};const lo=p.filter(x=>x.q<q).at(-1),hi=p.find(x=>x.q>q);if(!lo||!hi)return null;return {dims:lo.dims.map((v,i)=>Math.ceil(v+(hi.dims[i]-v)*(q-lo.q)/(hi.q-lo.q))),estimated:true}}
