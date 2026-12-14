@@ -1403,7 +1403,7 @@ function r6Load(){
 }
 const r6Tares=r6Load(),r6T=a=>r6Tares.get(r6Key(a.l,a.p,a.h));
 function r6Format(a){return r6Base.find(d=>r6Key(...d)===r6Key(a.l,a.p,a.h))}
-function r6HS(id,acc=false){return !acc&&r6Codes.has(r6Id(id))?'90189040':'90189084'}
+function r6HS(id,acc=false){return !acc&&!r6Id(id).includes('10200.10')&&r6Codes.has(r6Id(id))?'90189040':'90189084'}
 function r6Default(id){return r6HS(id,!catalog.some(a=>r6Id(a.id)===r6Id(id)))}
 function r6Individual(w){return w*(w<=.5?.1:.2)}
 function r6Info(a,tab){
